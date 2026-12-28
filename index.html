@@ -1,1 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naorti Elijah | Data Analytics &amp; Business Intelligence</title>
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --border-default: #d0d7de;
+      --border-muted: #d8dee4;
+      --fg-default: #24292f;
+      --fg-muted: #57606a;
+      --accent-fg: #0969da;
+      --accent-emphasis: #0550ae;
+      --accent-subtle: #ddf4ff;
+      --tag-bg: #eff1f3;
+      --radius: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--fg-default);
+      background-color: var(--bg-canvas);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    a {
+      color: var(--accent-fg);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header / Nav */
+    header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-default);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1012px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--fg-default);
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--fg-default);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent-fg);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1012px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-muted);
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero .tagline {
+      font-size: 16px;
+      color: var(--fg-muted);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--fg-muted);
+    }
+
+    .contact-bar span, .contact-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2.section-title {
+      font-size: 22px;
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-muted);
+      margin-bottom: 16px;
+      color: var(--fg-default);
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--fg-default);
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Cards & Boxes (GitHub repo box style) */
+    .card {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius);
+      background-color: var(--bg-canvas);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-default);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-header h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-footer {
+      padding: 10px 16px;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Grid for Competencies */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    /* Badges / Tags */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-fg);
+      background-color: var(--accent-subtle);
+      border-radius: 2em;
+    }
+
+    .badge-neutral {
+      color: var(--fg-default);
+      background-color: var(--tag-bg);
+      border: 1px solid var(--border-default);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-muted);
+      padding-top: 20px;
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--fg-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 26px; }
+      .container { padding: 20px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Naorti Elijah</a>
+      <nav>
+        <a href="#summary">Summary</a>
+        <a href="#competencies">Competencies</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certificates">Certificates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Naorti Elijah</h1>
+      <p class="tagline">Data Analytics | Workflow Automation | Business Intelligence</p>
+      <div class="contact-bar">
+        <span>📍 Abuja, Nigeria</span>
+        <a href="mailto:elijahnaorti@outlook.com">📧 elijahnaorti@outlook.com</a>
+        <span>📞 +234 806 5204 065</span>
+        <a href="https://www.linkedin.com/in/naorti/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        <a href="https://elijahnaorti.github.io/Portfolio/" target="_blank" rel="noopener">🌐 Portfolio</a>
+      </div>
+    </div>
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <section id="summary">
+      <h2 class="section-title">Professional Summary</h2>
+      <p>
+        Data analyst and digital solutions enthusiast focused on transforming complex data into actionable insights,
+        improving operational efficiency, and enabling evidence-based decisions. Experienced in developing business
+        intelligence dashboards, structured reporting systems, and workflow automation solutions using Microsoft Power BI,
+        Power Automate, Power Apps, SharePoint, Microsoft Forms, and Excel.
+      </p>
+      <p>
+        Passionate about applying artificial intelligence (AI) and emerging technologies to enhance data analysis,
+        streamline processes, support intelligent decision-making, and drive digital innovation. Brings a collaborative,
+        problem-solving approach to data visualization, low-code application development, process optimization, and
+        technical systems reporting, with a commitment to responsible AI adoption and continuous improvement.
+      </p>
+    </section>
+
+    <!-- CORE COMPETENCIES & TECHNICAL TOOLS -->
+    <section id="competencies">
+      <h2 class="section-title">Core Competencies &amp; Technical Tools</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Data &amp; Business Intelligence</h3></div>
+          <div class="card-body">
+            <ul>
+              <li>Data cleaning and transformation</li>
+              <li>Data analysis and visualization</li>
+              <li>Business intelligence and dashboards</li>
+              <li>Performance monitoring and reporting</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Automation, Apps &amp; Operations</h3></div>
+          <div class="card-body">
+            <ul>
+              <li>Workflow automation</li>
+              <li>Low-code application development</li>
+              <li>SharePoint data management</li>
+              <li>Process improvement &amp; technical support reporting</li>
+              <li>Stakeholder collaboration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>Technical Tools</h3>
+      <div class="badges">
+        <span class="badge">Microsoft Power BI</span>
+        <span class="badge">Power Automate</span>
+        <span class="badge">Power Apps</span>
+        <span class="badge">SharePoint</span>
+        <span class="badge">Microsoft Forms</span>
+        <span class="badge">Microsoft Excel</span>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECT EXPERIENCE -->
+    <section id="projects">
+      <h2 class="section-title">Selected Project Experience</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Staff Car Park Vehicle Alert System</h3>
+          <span class="card-meta">SharePoint · Forms · Power Apps · Power Automate</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Developed a digital workflow using <strong>SharePoint, Microsoft Forms, Power Apps, and Power Automate</strong> to support reporting of vehicle issues and private notification of registered vehicle owners.</li>
+            <li>Designed the process to limit exposure of staff personal information and support controlled access for authorized security personnel.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="./projects/">📁 View Project Folder</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Weekly CCTV Reporting and Dashboard Solution</h3>
+          <span class="card-meta">Forms · SharePoint · Power Automate · Power BI</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Worked on a reporting solution connecting <strong>Microsoft Forms, SharePoint, Power Automate, and Power BI</strong> for structured CCTV reporting and dashboard visualization.</li>
+            <li>Configured data capture, automation, reporting views, and refresh-related processes to improve visibility into operational information.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="./projects/">📁 View Project Folder</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Sales Performance Analysis for Underwood Properties</h3>
+          <span class="card-meta">Data Analysis · Conversion Optimization</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Analyzed and optimized the conversion rate (CR) of leads into actual customers using the provided dataset.</li>
+            <li>Examined the factors influencing CR to enhance sales strategies, improve lead generation efforts, and increase overall revenue.</li>
+            <li>Collaborated on a project to streamline data collection processes, <strong>reducing data processing time by 25%</strong>.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="./projects/">📁 View Project Folder</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>HR Attrition Analysis</h3>
+          <span class="card-meta">HR Analytics · Retention Insights</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Analyzed the reasons behind employee exits and their impact on business operations, helping HR professionals and management identify trends, anticipate future turnover, and develop strategies to retain talent.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="./projects/">📁 View Project Folder</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+    <section id="experience">
+      <h2 class="section-title">Professional Experience</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Senior Supervisor | Central Bank of Nigeria</h3>
+          <span class="card-meta">2017 – Present</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Support technical and operational reporting, including equipment status, issue tracking, and performance information.</li>
+            <li>Contribute to process improvements through structured data collection, reporting, and digital tools.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Teller / Cashier | Ecobank | Kano, Nigeria</h3>
+          <span class="card-meta">November 2015 – 2017</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Delivered courteous, efficient customer service while handling daily banking transactions and enquiries.</li>
+            <li>Processed cheque encashments, verified customer identities and account balances, and issued accurate transaction receipts in accordance with bank procedures.</li>
+            <li>Balanced cash and cheque transactions against system records at close of business, investigating discrepancies as required.</li>
+            <li>Examined cheque amounts, endorsements, and banknotes to identify irregularities, counterfeit currency, and potential fraud risks.</li>
+            <li>Supported audit activities by retrieving and organizing relevant transaction records and documentation.</li>
+            <li>Maintained strict confidentiality and complied with financial controls and customer data protection requirements.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Secretary | E.N. Chia &amp; Co., Unity Chambers | Jalingo, Nigeria</h3>
+          <span class="card-meta">April 2014 – November 2015</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Managed front-desk operations, welcomed clients professionally, and maintained an organized reception area.</li>
+            <li>Maintained accurate filing systems and day-to-day records of legal proceedings and office activities.</li>
+            <li>Prepared, typed, printed, and organized proceedings and related administrative documents.</li>
+            <li>Tracked hearing dates and case schedules, providing timely reminders to lawyers to support case preparation.</li>
+            <li>Supported general office administration and maintained a clean, orderly working environment.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <ul>
+        <li><strong>Bachelor of Science (B.Sc., Upper Division): Criminology and Security Studies</strong> — National Open University of Nigeria, Abuja <em>(2017 – 2023)</em></li>
+        <li><strong>National Diploma (ND, Upper Division): Agricultural Engineering</strong> — Taraba State College of Agriculture, Jalingo, Taraba State, Nigeria <em>(2011 – 2013)</em></li>
+      </ul>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+      <h2 class="section-title">Certificates &amp; Professional Training</h2>
+      <ul>
+        <li><strong>Intelligence Analysis and Security Operations Risk Management</strong> — Institute of Security and Strategic Studies</li>
+        <li><strong>Introduction to Data Science</strong> — Cisco Networking Academy</li>
+        <li><strong>Data Analytics Mentorship Program with Excel</strong> — Anietie Etuk</li>
+        <li><strong>Mastering Data Analysis Using Excel: Formulas and Pivot Tables</strong> — Alison</li>
+        <li><strong>Data Analytics: Comprehensive Excel and Power BI Training</strong> — SkillAhead Academy <em>(data analysis, data visualization, and dashboard creation)</em></li>
+      </ul>
+    </section>
+
+    <!-- INTERESTS -->
+    <section id="interests">
+      <h2 class="section-title">Interests</h2>
+      <div class="badges">
+        <span class="badge badge-neutral">Cybersecurity</span>
+        <span class="badge badge-neutral">AI and innovation</span>
+        <span class="badge badge-neutral">Project management</span>
+        <span class="badge badge-neutral">Digital business models</span>
+        <span class="badge badge-neutral">Personal accountability</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>References available on request.</span>
+      <span>© 2027 Naorti Elijah</span>
+    </footer>
+
+  </main>
+
+</body>
+</html>
